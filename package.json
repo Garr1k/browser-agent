@@ -1,0 +1,33 @@
+{
+  "name": "browser-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Modern Playwright browser agent with logging, proxy support, and persistent cookies.",
+  "type": "module",
+  "scripts": {
+    "dev": "cross-env PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers tsx src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "cross-env PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers node dist/src/index.js",
+    "install:browsers": "cross-env PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers playwright install chromium",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "cross-env": "^7.0.3",
+    "dotenv": "^16.4.7",
+    "pino": "^9.6.0",
+    "pino-pretty": "^13.0.0",
+    "playwright": "^1.51.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+.npm-cache/
+.playwright-browsers/
+dist/
+.env
+data/
+logs/
+playwright-report/
+test-results/
